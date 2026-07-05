@@ -1,7 +1,7 @@
 # Infrastructure
 
 > Audience: Platform Engineers
-> Purpose: Azure resource provisioning, deployment, and infrastructure design for B124 Inpatient Clinicals Summarization
+> Purpose: Azure resource provisioning, deployment, and infrastructure design for Inpatient Clinicals Summarization
 
 ---
 
