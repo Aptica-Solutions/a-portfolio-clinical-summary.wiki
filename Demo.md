@@ -71,7 +71,7 @@ Do not upload known PHI unless the environment and audience are explicitly appro
 
 ### Step 1 — Open the Demo Page
 
-1. Open `https://funcapp-inptsum-dev.azurewebsites.net/api/demo`.
+1. Open `https://xxxxxxxx.azurewebsites.net/api/demo`.
 2. Confirm the page loads from an approved network/IP.
 3. Read the on-page PHI warning before uploading a file.
 
