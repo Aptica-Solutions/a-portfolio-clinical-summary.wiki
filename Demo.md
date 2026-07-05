@@ -1,4 +1,4 @@
-# Demo Script — B124 Inpatient Clinicals Summarization
+# Demo Script — Inpatient Clinicals Summarization
 
 > Audience: Stakeholders, product owners, evaluators
 > Purpose: Upload a de-identified clinical PDF and review the generated summary, demographics, and audit trail
