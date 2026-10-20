@@ -45,7 +45,22 @@ The solution went live processing real patient records within days of deployment
 | Foundry Models (GPT-4o) | Cached input tokens | 52,992 | $0.07 |
 | **Total — April 18–24, 2026** | | ~895,530 tokens / ~100–110 runs | **$5.46** |
 
-Blended cost per document: **~$0.05** — at the sub-$0.05 target threshold. Total cost of ownership is explicit by design: tokens, infrastructure, and model version are logged after every run. Enterprise PTU (Provisioned Throughput Unit) pricing eliminates per-token charges at scale, driving effective cost toward near-zero as volume grows.
+Blended cost per document: **~$0.05** — at the sub-$0.05 target threshold. Total cost of ownership is explicit by design: tokens, infrastructure, and model version are logged after every run. At higher sustained volume, provisioned throughput (PTU) becomes an option for the model side: it replaces per-token billing with a fixed hourly reservation, which lowers unit cost once utilization passes break-even.
+
+### Billed Actuals: July 19 to October 20, 2026
+
+Pulled from Azure Cost Management on 2026-10-20:
+
+| Period | Azure OpenAI | Document Intelligence | Total billed | Avg per day |
+|---|---:|---:|---:|---:|
+| Jul 19 to Aug 31 | $113.62 | $76.46 | $190.09 | $4.32 |
+| Sep 1 to Sep 30 | $68.97 | $44.92 | $113.90 | $3.80 |
+| Oct 1 to Oct 20 | $41.63 | $25.59 | $67.23 | $3.36 |
+| **93-day total** | **$224.22** | **$146.97** | **$371.22** | **$3.99** |
+
+*Totals include $0.03 of Key Vault charges.*
+
+Daily spend fell in each period, and the split between summarization (Azure OpenAI) and OCR (Document Intelligence) held steady at roughly 60/40. Cost per document for this window is being reconciled against Azure Monitor usage counts and will be published once verified.
 
 ---
 
