@@ -45,7 +45,7 @@ The solution went live processing real patient records within days of deployment
 | Foundry Models (GPT-4o) | Cached input tokens | 52,992 | $0.07 |
 | **Total — April 18–24, 2026** | | ~895,530 tokens / ~100–110 runs | **$5.46** |
 
-Blended cost per document: **~$0.05** — at the sub-$0.05 target threshold. Total cost of ownership is explicit by design: tokens, infrastructure, and model version are logged after every run. At higher sustained volume, provisioned throughput (PTU) becomes an option for the model side: it replaces per-token billing with a fixed hourly reservation, which lowers unit cost once utilization passes break-even.
+Blended cost per document for that first week: **~$0.05**. The run count was estimated before the counting method used below, so treat this figure as indicative. Total cost of ownership is explicit by design: tokens, infrastructure, and model version are logged after every run. At higher sustained volume, provisioned throughput (PTU) becomes an option for the model side: it replaces per-token billing with a fixed hourly reservation, which lowers unit cost once utilization passes break-even.
 
 ### Billed Actuals: July 19 to October 20, 2026
 
@@ -60,7 +60,17 @@ Pulled from Azure Cost Management on 2026-10-20:
 
 *Totals include $0.03 of Key Vault charges.*
 
-Daily spend fell in each period, and the split between summarization (Azure OpenAI) and OCR (Document Intelligence) held steady at roughly 60/40. Cost per document for this window is being reconciled against Azure Monitor usage counts and will be published once verified.
+| Metric | Value |
+|---|---:|
+| Documents processed | 4,003 |
+| Pages processed | 87,187 |
+| Model calls (Azure OpenAI) | 4,985 |
+| Total billed | $371.22 |
+| **Blended cost per document** | **~$0.09** |
+
+Daily spend fell in each period, and the split between summarization (Azure OpenAI) and OCR (Document Intelligence) held steady at roughly 60/40. Documents are counted from Azure Monitor as Document Intelligence analyze calls, one per document submitted; a document reprocessed counts again. Long records are summarized in chunks, which is why model calls run about 1.25 per document.
+
+The first-week figures above were billed to an earlier set of Azure resources; the current resources begin billing on 2026-05-27, so the two windows are not a like-for-like comparison. On the current resources, prompt tokens per page rose about 13% at the 2026-07-08 release that stopped truncating long records: the model now reads every page of a long record, at a modest cost in extraction prompts.
 
 ---
 
